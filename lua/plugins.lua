@@ -20,7 +20,7 @@ return {
       local configs = require("nvim-treesitter.configs")
 
       configs.setup({
-          ensure_installed = { "c", "lua", "vim", "vimdoc", "python", "javascript", "html" },
+          ensure_installed = { "c", "lua", "vim", "vimdoc", "python", "javascript", "html", "markdown", "markdown_inline", "rust" },
           sync_install = false,
           highlight = { enable = true },
           indent = { enable = true },  
@@ -145,6 +145,23 @@ return {
 			-- Diff management
 			{ "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
 			{ "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
+		},
+	},
+	{
+		"lavima/neonotebook.nvim",
+		dependencies= {
+			"lavima/image.nvim"
+		},
+		opts = {},
+	},
+	{
+		"lavima/image.nvim",
+		opts = {
+			backend = "kitty",
+			integrations = {
+				-- Old .ipynb.out integration; neonotebook now draws images itself.
+				neonotebook = { enabled = false },
+			},
 		},
 	}
   -- {
